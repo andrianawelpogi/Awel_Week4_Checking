@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Gearhead Auto Hub</title>
+    <style>
+        :root {
+            --bg-main: #f1f5f9;
+            --bg-surface: #ffffff;
+            --bg-surface-alt: #f8fafc;
+            --border-color: #e2e8f0;
+            --primary: #ea580c;
+            --primary-hover: #c2410c;
+            --accent-blue: #0284c7;
+            --text-main: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --error-color: #dc2626;
+            --error-bg: #fef2f2;
+            --error-border: #fecaca;
+            --font-sans: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: 'Consolas', 'Courier New', monospace;
+            --container-max: 1140px;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --transition: all 0.2s ease-in-out;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 4.5rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .main-layout {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            padding-top: 1.5rem;
+            padding-bottom: 2rem;
+        }
+
+        .app-header {
+            background-color: var(--bg-surface);
+            border-bottom: 3px solid var(--primary);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.15rem;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .logo-container {
+            width: 78px;
+            height: 78px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--bg-surface-alt);
+            padding: 4px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .brand {
+            text-align: left;
+        }
+
+        .brand h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .brand p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            padding-top: 0.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.92rem;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+        }
+
+        .nav-link.active {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        /* Minimized Slider */
+        .mini-slider {
+            height: 95px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            position: relative;
+            background-color: #0f172a;
+            border: 1px solid var(--border-color);
+        }
+
+        .mini-slider img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.3;
+        }
+
+        .mini-slider-caption {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            padding: 0 1.5rem;
+            color: #ffffff;
+        }
+
+        .card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-card);
+        }
+
+        .card h2 {
+            font-size: 1.45rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+            border-left: 4px solid var(--primary);
+            padding-left: 0.75rem;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 2rem;
+        }
+
+        .info-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .info-item {
+            background-color: var(--bg-surface-alt);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+        }
+
+        .info-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 0.65rem 0.85rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-family: var(--font-sans);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
+        }
+
+        .form-group input.invalid,
+        .form-group textarea.invalid {
+            border-color: var(--error-color);
+            background-color: var(--error-bg);
+        }
+
+        .field-error {
+            display: none;
+            color: var(--error-color);
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .field-error.visible {
+            display: block;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 0.7rem 1.4rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .feedback-banner {
+            display: none;
+            padding: 0.85rem 1rem;
+            border-radius: var(--radius-sm);
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .feedback-banner.success {
+            display: block;
+            background-color: #dcfce7;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+        }
+
+        .feedback-banner.error {
+            display: block;
+            background-color: var(--error-bg);
+            color: var(--error-color);
+            border: 1px solid var(--error-border);
+        }
+
+        .app-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 95;
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(6px);
+            border-top: 2px solid var(--border-color);
+            padding: 0.85rem 0;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        @media (max-width: 820px) {
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding-bottom: 6rem;
+            }
+            .header-top {
+                flex-direction: column;
+                text-align: center;
+            }
+            .brand {
+                text-align: center;
+            }
+            .footer-inner {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="app-header">
+        <div class="container header-container">
+            <div class="header-top">
+                <div class="logo-container">
+                    <img src="logo.png" alt="Gearhead Auto Hub Logo">
+                </div>
+                <div class="brand">
+                    <h1>Gearhead Auto Hub</h1>
+                    <p>Service Management &amp; Repair Tracker</p>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="product.html" class="nav-link">Products</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="currentRepair.html" class="nav-link">Current Repair Requests &amp; Services</a>
+                <a href="contact.html" class="nav-link active">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-layout">
+        <div class="mini-slider">
+            <img src="customerComfort.jpeg" alt="Customer Lounge Banner">
+            <div class="mini-slider-caption">
+                <div>
+                    <strong>Visit or Message Gearhead Auto Hub</strong>
+                    <p style="font-size:0.84rem;color:#e2e8f0;">Baguio City, Cordillera Administrative Region, Philippines</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="card">
+            <h2>Contact &amp; Workshop Location</h2>
+            <p class="section-desc">Reach out for appointments, parts inquiries, or service estimates.</p>
+
+            <div class="contact-layout">
+                <ul class="info-list">
+                    <li class="info-item">
+                        <span class="info-label">Shop Address</span>
+                        <span class="info-value">Lot 14, Session Road Extension, Baguio City, CAR, Philippines</span>
+                    </li>
+                    <li class="info-item">
+                        <span class="info-label">Operating Hours</span>
+                        <span class="info-value">Mon - Sat: 8:00 AM - 6:00 PM<br>Sunday: Closed</span>
+                    </li>
+                    <li class="info-item">
+                        <span class="info-label">Phone / Hotline</span>
+                        <span class="info-value">(074) 442-8910 / +63 917 555 0199</span>
+                    </li>
+                    <li class="info-item">
+                        <span class="info-label">Email</span>
+                        <span class="info-value">service@gearheadautohub.ph</span>
+                    </li>
+                </ul>
+
+                <form id="contactForm" novalidate>
+                    <div class="form-group">
+                        <label for="senderName">Your Name</label>
+                        <input type="text" id="senderName" placeholder="e.g. Andrian Awel" required>
+                        <span id="nameError" class="field-error">Invalid input</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="senderEmail">Email or Contact Number</label>
+                        <input type="text" id="senderEmail" placeholder="name@example.com or 09XXXXXXXXX" required>
+                        <span id="contactError" class="field-error">Invalid input</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="senderMessage">Message / Vehicle Inquiry</label>
+                        <textarea id="senderMessage" placeholder="Tell us about your vehicle model, issue, or inquiry..." required></textarea>
+                        <span id="messageError" class="field-error">Invalid input</span>
+                    </div>
+                    <button type="submit" class="btn-primary">Send Message</button>
+                    <div id="contactFeedback" class="feedback-banner"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="container footer-inner">
+            <span><strong>Gearhead Auto Hub</strong> — Baguio City, CAR, Philippines</span>
+            <span>&copy; 2026 Gearhead Auto Hub. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <script>
+        const nameInput = document.getElementById('senderName');
+        const contactInput = document.getElementById('senderEmail');
+        const messageInput = document.getElementById('senderMessage');
+        const banner = document.getElementById('contactFeedback');
+
+        // Case-sensitive validation rules
+        const NAME_REGEX = /^[A-Z][A-Za-z.'-]*(?:\s[A-Z][A-Za-z.'-]*)*$/;
+        const EMAIL_REGEX = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+        const PHONE_REGEX = /^(?:09\d{9}|\+639\d{9}|\(\d{2,4}\)\s?\d{3,4}-\d{4})$/;
+        const LETTER_REGEX = /[A-Za-z]/;
+
+        function isValidName(value) {
+            return value.length >= 2 && value.length <= 80 && NAME_REGEX.test(value);
+        }
+
+        function isValidContact(value) {
+            return EMAIL_REGEX.test(value) || PHONE_REGEX.test(value);
+        }
+
+        function isValidMessage(value) {
+            return value.length >= 10 && value.length <= 1000 && LETTER_REGEX.test(value);
+        }
+
+        function setFieldState(input, errorEl, isValid) {
+            if (isValid) {
+                input.classList.remove('invalid');
+                errorEl.classList.remove('visible');
+            } else {
+                input.classList.add('invalid');
+                errorEl.textContent = 'Invalid input';
+                errorEl.classList.add('visible');
+            }
+            return isValid;
+        }
+
+        nameInput.addEventListener('input', () => {
+            setFieldState(nameInput, document.getElementById('nameError'), isValidName(nameInput.value.trim()));
+        });
+
+        contactInput.addEventListener('input', () => {
+            setFieldState(contactInput, document.getElementById('contactError'), isValidContact(contactInput.value.trim()));
+        });
+
+        messageInput.addEventListener('input', () => {
+            setFieldState(messageInput, document.getElementById('messageError'), isValidMessage(messageInput.value.trim()));
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nameVal = nameInput.value.trim();
+            const contactVal = contactInput.value.trim();
+            const messageVal = messageInput.value.trim();
+
+            const okName = setFieldState(nameInput, document.getElementById('nameError'), isValidName(nameVal));
+            const okContact = setFieldState(contactInput, document.getElementById('contactError'), isValidContact(contactVal));
+            const okMessage = setFieldState(messageInput, document.getElementById('messageError'), isValidMessage(messageVal));
+
+            if (!okName || !okContact || !okMessage) {
+                banner.className = 'feedback-banner error';
+                banner.textContent = 'Invalid input';
+                return;
+            }
+
+            banner.className = 'feedback-banner success';
+            banner.textContent = `Thank you, ${nameVal}. Your message has been recorded for the Gearhead Auto Hub service desk.`;
+            this.reset();
+            [nameInput, contactInput, messageInput].forEach(el => el.classList.remove('invalid'));
+        });
+    </script>
+</body>
+</html>

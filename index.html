@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Gearhead Auto Hub</title>
+    <style>
+        :root {
+            --bg-main: #f1f5f9;
+            --bg-surface: #ffffff;
+            --bg-surface-alt: #f8fafc;
+            --border-color: #e2e8f0;
+            --primary: #ea580c;
+            --primary-hover: #c2410c;
+            --accent-blue: #0284c7;
+            --text-main: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --font-sans: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --container-max: 1140px;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --transition: all 0.2s ease-in-out;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 4.5rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .main-layout {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            padding-top: 1.5rem;
+            padding-bottom: 2rem;
+        }
+
+        .app-header {
+            background-color: var(--bg-surface);
+            border-bottom: 3px solid var(--primary);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.15rem;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .logo-container {
+            width: 78px;
+            height: 78px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--bg-surface-alt);
+            padding: 4px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .brand {
+            text-align: left;
+        }
+
+        .brand h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .brand p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            padding-top: 0.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.92rem;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+        }
+
+        .nav-link.active {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        /* Minimized Slider */
+        .mini-slider {
+            position: relative;
+            height: 130px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background-color: #0f172a;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-card);
+        }
+
+        .mini-slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .mini-slide.active {
+            display: block;
+        }
+
+        .mini-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.35;
+        }
+
+        .mini-slide-content {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1.5rem;
+            color: #ffffff;
+            gap: 1rem;
+        }
+
+        .mini-slide-content h3 {
+            font-size: 1.15rem;
+            font-weight: 800;
+        }
+
+        .mini-slide-content p {
+            font-size: 0.88rem;
+            color: #e2e8f0;
+        }
+
+        .mini-slider-btns {
+            display: flex;
+            gap: 0.4rem;
+        }
+
+        .mini-slider-btns button {
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 0.3rem 0.65rem;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .mini-slider-btns button:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-card);
+        }
+
+        .card h2 {
+            font-size: 1.45rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+            border-left: 4px solid var(--primary);
+            padding-left: 0.75rem;
+        }
+
+        .hero-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border-top: 4px solid var(--primary);
+            text-align: center;
+            padding: 2.25rem 2rem;
+        }
+
+        .hero-card h2 {
+            border-left: none;
+            padding-left: 0;
+            font-size: 2rem;
+            margin: 0.6rem 0;
+        }
+
+        .badge-featured {
+            display: inline-block;
+            background-color: #ffedd5;
+            color: var(--primary);
+            border: 1px solid #fed7aa;
+            padding: 0.25rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-lead {
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .showcase-card {
+            background-color: var(--bg-surface-alt);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .showcase-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-card);
+        }
+
+        .photo-slot {
+            width: 100%;
+            height: 170px;
+            background-color: #e2e8f0;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .photo-slot.playing {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.25);
+        }
+
+        .photo-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .audio-hint {
+            font-size: 0.78rem;
+            color: var(--accent-blue);
+            font-weight: 600;
+            margin-top: 0.45rem;
+        }
+
+        .showcase-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .showcase-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .app-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 95;
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(6px);
+            border-top: 2px solid var(--border-color);
+            padding: 0.85rem 0;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding-bottom: 6rem;
+            }
+            .header-top {
+                flex-direction: column;
+                text-align: center;
+            }
+            .brand {
+                text-align: center;
+            }
+            .footer-inner {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="app-header">
+        <div class="container header-container">
+            <div class="header-top">
+                <div class="logo-container">
+                    <img src="logo.png" alt="Gearhead Auto Hub Logo">
+                </div>
+                <div class="brand">
+                    <h1>Gearhead Auto Hub</h1>
+                    <p>Service Management &amp; Repair Tracker</p>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="product.html" class="nav-link">Products</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="currentRepair.html" class="nav-link">Current Repair Requests &amp; Services</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-layout">
+        <section class="mini-slider" aria-label="Shop Highlights Slider">
+            <div class="mini-slide active">
+                <img src="repairBays.jpg" alt="Repair Bays">
+                <div class="mini-slide-content">
+                    <div>
+                        <h3>Precision Repair Bays &amp; Diagnostics</h3>
+                        <p>Click any photo below to play its audio file.</p>
+                    </div>
+                    <div class="mini-slider-btns">
+                        <button type="button" class="prev-mini-btn">Prev</button>
+                        <button type="button" class="next-mini-btn">Next</button>
+                    </div>
+                </div>
+            </div>
+            <div class="mini-slide">
+                <img src="inventory.webp" alt="Parts Inventory">
+                <div class="mini-slide-content">
+                    <div>
+                        <h3>Genuine Parts &amp; Oils Available</h3>
+                        <p>Browse 4-column catalog and buy online anytime.</p>
+                    </div>
+                    <div class="mini-slider-btns">
+                        <button type="button" class="prev-mini-btn">Prev</button>
+                        <button type="button" class="next-mini-btn">Next</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card hero-card">
+            <span class="badge-featured">Featured Workshop</span>
+            <h2>Welcome to Gearhead Auto Hub</h2>
+            <p class="hero-lead">Your trusted one-stop service center for motorcycle and automotive diagnostics, routine maintenance, and heavy mechanical overhauls.</p>
+        </section>
+
+        <section class="card">
+            <h2>About Our Shop</h2>
+            <p style="margin-bottom: 1.5rem;">Founded by master mechanics, Gearhead Auto Hub delivers high-precision tuning, original spare parts installation, and transparent repair tracking. Click any photo below to play its audio file:</p>
+            
+            <div class="showcase-grid">
+                <div class="showcase-card">
+                    <div class="photo-slot" data-audio="State of the art repair bays.m4a">
+                        <img src="repairBays.jpg" alt="Shop Bay">
+                    </div>
+                    <h3>State-of-the-Art Repair Bays</h3>
+                    <p>Hydraulic lifts and dedicated motorcycle servicing stands for clean, efficient work.</p>
+                    <span class="audio-hint">Click photo to play audio</span>
+                </div>
+
+                <div class="showcase-card">
+                    <div class="photo-slot" data-audio="Computerized Scanners.m4a">
+                        <img src="diagnostic.jpg" alt="Diagnostic Hub">
+                    </div>
+                    <h3>Computerized Scanners</h3>
+                    <p>Advanced ECU reading equipment to accurately diagnose electronic and engine faults.</p>
+                    <span class="audio-hint">Click photo to play audio</span>
+                </div>
+
+                <div class="showcase-card">
+                    <div class="photo-slot" data-audio="Genuine parts inventory.m4a">
+                        <img src="inventory.webp" alt="Parts Counter">
+                    </div>
+                    <h3>Genuine Parts Inventory</h3>
+                    <p>Directly stocked authentic fluids, brake components, and electrical spares.</p>
+                    <span class="audio-hint">Click photo to play audio</span>
+                </div>
+
+                <div class="showcase-card">
+                    <div class="photo-slot" data-audio="Customer Comfort lounge.m4a">
+                        <img src="customerComfort.jpeg" alt="Customer Lounge">
+                    </div>
+                    <h3>Customer Comfort Lounge</h3>
+                    <p>Air-conditioned waiting area with free high-speed Wi-Fi, refreshments, and live queue monitoring displays.</p>
+                    <span class="audio-hint">Click photo to play audio</span>
+                </div>
+             
+                <div class="showcase-card">
+                    <div class="photo-slot" data-audio="Strict safety protocols.m4a">
+                        <img src="protocols.png" alt="Safety Standard">
+                    </div>
+                    <h3>Strict Safety Protocols</h3>
+                    <p>Rigid multi-point safety checklists performed on every vehicle before clearance is finalized.</p>
+                    <span class="audio-hint">Click photo to play audio</span>
+                </div>
+       
+                <div class="showcase-card">
+                    <div class="photo-slot" data-audio="Service warranty guarantee.m4a">
+                        <img src="warranty.jpg" alt="Warranty Guarantee">
+                    </div>
+                    <h3>Service Warranty Guarantee</h3>
+                    <p>Comprehensive workmanship warranties backing all major engine builds, electrical upgrades, and repairs.</p>
+                    <span class="audio-hint">Click photo to play audio</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="container footer-inner">
+            <span><strong>Gearhead Auto Hub</strong> — Baguio City, CAR, Philippines</span>
+            <span>&copy; 2026 Gearhead Auto Hub. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <script>
+        const miniSlides = document.querySelectorAll('.mini-slide');
+        let miniIdx = 0;
+        function switchMini(n) {
+            miniSlides[miniIdx].classList.remove('active');
+            miniIdx = (n + miniSlides.length) % miniSlides.length;
+            miniSlides[miniIdx].classList.add('active');
+        }
+        document.querySelectorAll('.prev-mini-btn').forEach(btn => btn.addEventListener('click', () => switchMini(miniIdx - 1)));
+        document.querySelectorAll('.next-mini-btn').forEach(btn => btn.addEventListener('click', () => switchMini(miniIdx + 1)));
+
+        let currentAudio = null;
+        let activeSlot = null;
+
+        function stopCurrentAudio() {
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+                currentAudio = null;
+            }
+            if (activeSlot) {
+                activeSlot.classList.remove('playing');
+                const hint = activeSlot.parentElement.querySelector('.audio-hint');
+                if (hint) hint.textContent = 'Click photo to play audio';
+                activeSlot = null;
+            }
+        }
+
+        document.querySelectorAll('.photo-slot').forEach(slot => {
+            slot.addEventListener('click', function() {
+                const wasSame = activeSlot === this;
+                stopCurrentAudio();
+                if (wasSame) return;
+
+                const audioSrc = this.getAttribute('data-audio');
+                if (!audioSrc) return;
+
+                activeSlot = this;
+                this.classList.add('playing');
+                const hint = this.parentElement.querySelector('.audio-hint');
+                if (hint) hint.textContent = 'Playing audio... (click again to stop)';
+
+                const audio = new Audio(audioSrc);
+                currentAudio = audio;
+                audio.onended = () => stopCurrentAudio();
+                audio.onerror = () => {
+                    if (hint) hint.textContent = `Audio file not found: ${audioSrc}`;
+                    if (activeSlot) activeSlot.classList.remove('playing');
+                    currentAudio = null;
+                    activeSlot = null;
+                };
+                audio.play().catch(() => {
+                    if (hint) hint.textContent = `Unable to play: ${audioSrc}`;
+                    if (activeSlot) activeSlot.classList.remove('playing');
+                    currentAudio = null;
+                    activeSlot = null;
+                });
+            });
+        });
+    </script>
+</body>
+</html>

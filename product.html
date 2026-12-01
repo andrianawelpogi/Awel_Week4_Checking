@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Gearhead Auto Hub</title>
+    <style>
+        :root {
+            --bg-main: #f1f5f9;
+            --bg-surface: #ffffff;
+            --bg-surface-alt: #f8fafc;
+            --border-color: #e2e8f0;
+            --primary: #ea580c;
+            --primary-hover: #c2410c;
+            --accent-blue: #0284c7;
+            --text-main: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --font-sans: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: 'Consolas', 'Courier New', monospace;
+            --container-max: 1240px;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --transition: all 0.2s ease-in-out;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 4.5rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .main-layout {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            padding-top: 1.5rem;
+            padding-bottom: 2rem;
+        }
+
+        .app-header {
+            background-color: var(--bg-surface);
+            border-bottom: 3px solid var(--primary);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.15rem;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .logo-container {
+            width: 78px;
+            height: 78px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--bg-surface-alt);
+            padding: 4px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .brand {
+            text-align: left;
+        }
+
+        .brand h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .brand p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            padding-top: 0.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.92rem;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+        }
+
+        .nav-link.active {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-card);
+        }
+
+        .card h2 {
+            font-size: 1.45rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+            border-left: 4px solid var(--primary);
+            padding-left: 0.75rem;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* 4 pictures/products per row */
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.15rem;
+        }
+
+        .product-card {
+            background-color: var(--bg-surface-alt);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-card);
+        }
+
+        .product-img-slot {
+            width: 100%;
+            height: 155px;
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.65rem;
+            overflow: hidden;
+        }
+
+        .product-img-slot img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .product-info {
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .category-tag {
+            align-self: flex-start;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--accent-blue);
+            background-color: #e0f2fe;
+            padding: 0.18rem 0.55rem;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-info h3 {
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .product-info p {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            margin-bottom: 0.6rem;
+            flex-grow: 1;
+        }
+
+        .buy-note {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-bottom: 0.85rem;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 0.7rem;
+        }
+
+        .price-tag {
+            font-family: var(--font-mono);
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .buy-btn {
+            text-decoration: none;
+            background-color: var(--primary);
+            color: #ffffff;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 0.42rem 0.85rem;
+            border-radius: var(--radius-sm);
+            white-space: nowrap;
+            transition: var(--transition);
+        }
+
+        .buy-btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .app-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 95;
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(6px);
+            border-top: 2px solid var(--border-color);
+            padding: 0.85rem 0;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        @media (max-width: 1024px) {
+            .items-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding-bottom: 6rem;
+            }
+            .items-grid {
+                grid-template-columns: 1fr;
+            }
+            .header-top {
+                flex-direction: column;
+                text-align: center;
+            }
+            .brand {
+                text-align: center;
+            }
+            .footer-inner {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="app-header">
+        <div class="container header-container">
+            <div class="header-top">
+                <div class="logo-container">
+                    <img src="logo.png" alt="Gearhead Auto Hub Logo">
+                </div>
+                <div class="brand">
+                    <h1>Gearhead Auto Hub</h1>
+                    <p>Service Management &amp; Repair Tracker</p>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="product.html" class="nav-link active">Products</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="currentRepair.html" class="nav-link">Current Repair Requests &amp; Services</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-layout">
+        <section class="card">
+            <h2>Available Products for Sale</h2>
+            <p class="section-desc">Browse our in-stock lubricants, braking components, and maintenance parts.</p>
+            
+            <div class="items-grid" id="productGrid"></div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="container footer-inner">
+            <span><strong>Gearhead Auto Hub</strong> — Baguio City, CAR, Philippines</span>
+            <span>&copy; 2026 Gearhead Auto Hub. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <script>
+        const products = [
+            {
+                cat: "Lubricants",
+                name: "Fully Synthetic Oil",
+                desc: "Shell Advance Long Ride 10W-40 1L Fully Synthetic + Yamalube Gear Oil 100ml Set.",
+                price: "₱345.00",
+                img: "Oil.avif",
+                url: "https://shopee.ph/Shell-Advance-Long-Ride-10W-40-1L-Fully-Synthetic-Yamalube-Gear-Oil-100ml-Set-Click-Mio-NMAX-Beat-i.1915610904.48221291396?extraParams=%7B%22display_model_id%22%3A401707870033%2C%22model_selection_logic%22%3A3%7D&image_ids=ph-11134207-820l9-mv7iqby9n1ft15"
+            },
+            {
+                cat: "Braking",
+                name: "Brake Pad",
+                desc: "RCB E-Series Brake Pad for Sniper MX 135 (stock caliper).",
+                price: "₱490.00",
+                img: "BrakePad.jpg",
+                url: "https://shopee.ph/RCB-E-SERIES-BRAKE-PAD-FOR-SNIPER-MX-135-(For-stock-caliper-only)-i.54659924.1616566115?extraParams=%7B%22display_model_id%22%3A3280356110%2C%22model_selection_logic%22%3A3%7D&image_ids=cbabdb378fedeb05df0c1d74a037c5cb"
+            },
+            {
+                cat: "Electrical",
+                name: "12V Battery",
+                desc: "12V Motorcycle OD Battery.",
+                price: "₱897.00",
+                img: "Battery.jpg",
+                url: "https://shopee.ph/Motorcycle-OD-Battery-High-Quality-Made-in-Thailand-i.1582284820.45061312228?extraParams=%7B%22display_model_id%22%3A310983364566%2C%22model_selection_logic%22%3A3%7D&image_ids=ph-11134207-820l5-moryab8q639ncd"
+            },
+            {
+                cat: "Ignition",
+                name: "Iridium Sparkplug",
+                desc: "UMA U-Tech Iridium Spark Plug No. 7, 8, and 9.",
+                price: "₱570.00",
+                img: "SparkPlug.jpg",
+                url: "https://shopee.ph/UMA-Spark-Plug-iridium-%E2%9D%8C-HINDI-PANG-ADV-or-PCX-or-AIRBLADE%E2%9D%8C-No.-7-8-and-9-U-Tech-Iridium-i.282390619.5047890696?extraParams=%7B%22display_model_id%22%3A21625011116%2C%22model_selection_logic%22%3A3%7D&image_ids=ph-11134207-7r98v-lyvug5781nqy08"
+            },
+            {
+                cat: "Maintenance",
+                name: "Radiator Coolant",
+                desc: "Platinum Radiator Coolant Pink Ready-to-use 1.1L.",
+                price: "₱240.00",
+                img: "Coolant.jpg",
+                url: "https://shopee.ph/PLATINUM-RADIATOR-COOLANT-PINK-Ready-to-use-1.1L-i.1841029734.57417388318?extraParams=%7B%22display_model_id%22%3A316474538505%2C%22model_selection_logic%22%3A3%7D&image_ids=ph-11134207-820lc-msqgom7zv30le1"
+            },
+            {
+                cat: "Filtration",
+                name: "Air Filter",
+                desc: "UMA Racing Washable Air Filter for Sniper King 150 / 155 Fi.",
+                price: "₱650.00",
+                img: "airFilter.jpg",
+                url: "https://shopee.ph/UMA-Racing-Air-Filter-Sniper-King-150-v1-v2-155-Fi-(Washable)-i.282390619.7244133492?extraParams=%7B%22display_model_id%22%3A40437960137%2C%22model_selection_logic%22%3A3%7D&image_ids=a637625857bd05edbf2badb6df61029c"
+            },
+            {
+                cat: "Filtration",
+                name: "Oil Filter Canister",
+                desc: "UMA PRO1 Filter 48mm.",
+                price: "₱850.00",
+                img: "FilterCanister.png",
+                url: "https://shopee.ph/UMA-PRO1-air-filter-48mm-i.481178037.48001518085?extraParams=%7B%22display_model_id%22%3A365138034027%2C%22model_selection_logic%22%3A3%7D&image_ids=ph-11134207-81ztg-mh50hqbi5a1476"
+            },
+            {
+                cat: "Accessories",
+                name: "Wiper",
+                desc: "Bosch Clear Advantage Wiper Blade Set (24\" / 17\").",
+                price: "₱810.00",
+                img: "wiperBlade.jpg",
+                url: "https://shopee.ph/Bosch-Clear-Advantage-Wiper-Blade-Set-for-Nissan-Terra-2018-Present-(24-17-)-i.195386676.4009880966?extraParams=%7B%22display_model_id%22%3A52044636743%2C%22model_selection_logic%22%3A3%7D&image_ids=628e2aa467bc887eb1cac70986b0fca9"
+            },
+            {
+                cat: "Lubricants",
+                name: "Gear Oil",
+                desc: "Motul Scooter Gear Plus Transmission Fluid 120ml.",
+                price: "₱150.00",
+                img: "gearoil.jpg",
+                url: "https://shopee.ph/MOTUL-SCOOTER-GEAR-PLUS-TRANSMISSION-FLUID-120ml-i.304073451.57305186243?extraParams=%7B%22display_model_id%22%3A370475891467%2C%22model_selection_logic%22%3A3%7D&image_ids=ph-11134207-81ztm-mkl8o5hkh5vl65"
+            },
+            {
+                cat: "Emergency",
+                name: "Tire Sealant",
+                desc: "Tire Sealer Extreme One 500ml.",
+                price: "₱65.00",
+                img: "tireSealant.jpg",
+                url: "https://shopee.ph/Tire-Sealer-Extreme-One-500ml-i.459310425.22731288330?extraParams=%7B%22display_model_id%22%3A243692924775%2C%22model_selection_logic%22%3A3%7D&image_ids=ph-11134207-23030-h40m4orgrjov33"
+            }
+        ];
+
+        const grid = document.getElementById('productGrid');
+        grid.innerHTML = products.map(item => `
+            <div class="product-card">
+                <div class="product-img-slot">
+                    <img src="${item.img}" alt="${item.name}">
+                </div>
+                <div class="product-info">
+                    <span class="category-tag">${item.cat}</span>
+                    <h3>${item.name}</h3>
+                    <p>${item.desc}</p>
+                    <div class="buy-note">If you want to buy online, just press Buy.</div>
+                    <div class="price-row">
+                        <span class="price-tag">${item.price}</span>
+                        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="buy-btn">Buy</a>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    </script>
+</body>
+</html>

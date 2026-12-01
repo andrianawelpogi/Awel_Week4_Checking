@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Gearhead Auto Hub</title>
+    <style>
+        :root {
+            --bg-main: #f1f5f9;
+            --bg-surface: #ffffff;
+            --bg-surface-alt: #f8fafc;
+            --border-color: #e2e8f0;
+            --primary: #ea580c;
+            --primary-hover: #c2410c;
+            --accent-blue: #0284c7;
+            --text-main: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --font-sans: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: 'Consolas', 'Courier New', monospace;
+            --container-max: 1140px;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --transition: all 0.2s ease-in-out;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 4.5rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .main-layout {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            padding-top: 1.5rem;
+            padding-bottom: 2rem;
+        }
+
+        .app-header {
+            background-color: var(--bg-surface);
+            border-bottom: 3px solid var(--primary);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.15rem;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .logo-container {
+            width: 78px;
+            height: 78px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--bg-surface-alt);
+            padding: 4px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .brand {
+            text-align: left;
+        }
+
+        .brand h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .brand p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            padding-top: 0.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.92rem;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+        }
+
+        .nav-link.active {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        /* Minimized Slider */
+        .mini-slider {
+            height: 100px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            position: relative;
+            background-color: #0f172a;
+            border: 1px solid var(--border-color);
+        }
+
+        .mini-slider img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.3;
+        }
+
+        .mini-slider-caption {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            padding: 0 1.5rem;
+            color: #ffffff;
+        }
+
+        .card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-card);
+        }
+
+        .card h2 {
+            font-size: 1.45rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+            border-left: 4px solid var(--primary);
+            padding-left: 0.75rem;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .services-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .service-row {
+            background-color: var(--bg-surface-alt);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.25rem;
+            display: grid;
+            grid-template-columns: 170px 1fr auto;
+            align-items: center;
+            gap: 1.25rem;
+            transition: var(--transition);
+        }
+
+        .service-row:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-card);
+        }
+
+        .service-thumb {
+            width: 170px;
+            height: 110px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background-color: #ffffff;
+            cursor: pointer;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .service-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.25s ease;
+        }
+
+        .service-thumb:hover img {
+            transform: scale(1.04);
+        }
+
+        .service-details h3 {
+            font-size: 1.12rem;
+            margin-bottom: 0.25rem;
+            color: var(--text-main);
+        }
+
+        .service-details p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .service-price {
+            text-align: right;
+            min-width: 120px;
+        }
+
+        .cost-label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .cost-amount {
+            font-family: var(--font-mono);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Lightbox Preview Modal */
+        .img-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.78);
+            z-index: 300;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .img-modal.open {
+            display: flex;
+        }
+
+        .img-modal-box {
+            background: var(--bg-surface);
+            border-radius: var(--radius-lg);
+            max-width: 720px;
+            width: 100%;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .img-modal-box img {
+            width: 100%;
+            max-height: 460px;
+            object-fit: contain;
+            background: #0f172a;
+            display: block;
+        }
+
+        .img-modal-footer {
+            padding: 1rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .img-modal-title {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .close-modal-btn {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 0.45rem 0.9rem;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .app-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 95;
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(6px);
+            border-top: 2px solid var(--border-color);
+            padding: 0.85rem 0;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .service-row {
+                grid-template-columns: 1fr;
+                align-items: flex-start;
+            }
+            .service-thumb {
+                width: 100%;
+                height: 180px;
+            }
+            .service-price {
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding-bottom: 6rem;
+            }
+            .header-top {
+                flex-direction: column;
+                text-align: center;
+            }
+            .brand {
+                text-align: center;
+            }
+            .footer-inner {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="app-header">
+        <div class="container header-container">
+            <div class="header-top">
+                <div class="logo-container">
+                    <img src="logo.png" alt="Gearhead Auto Hub Logo">
+                </div>
+                <div class="brand">
+                    <h1>Gearhead Auto Hub</h1>
+                    <p>Service Management &amp; Repair Tracker</p>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="product.html" class="nav-link">Products</a>
+                <a href="services.html" class="nav-link active">Services</a>
+                <a href="currentRepair.html" class="nav-link">Current Repair Requests &amp; Services</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-layout">
+        <div class="mini-slider">
+            <img src="Computerized Scanner Diagnostic.jpg" alt="Services Banner">
+            <div class="mini-slider-caption">
+                <div>
+                    <strong>Workshop Service Menu</strong>
+                    <p style="font-size:0.84rem;color:#e2e8f0;">Visual guide + flat-rate pricing so customers can easily see each service.</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="card">
+            <h2>Services We Offer</h2>
+            <p class="section-desc">Transparent flat-rate service pricing with photos for each procedure. Click any photo to enlarge.</p>
+
+            <div class="services-list">
+                <div class="service-row">
+                    <div class="service-thumb" data-title="CVT &amp; Drivetrain Tuning" data-src="CVT tuning.jpg">
+                        <img src="CVT tuning.jpg" alt="CVT &amp; Drivetrain Tuning">
+                    </div>
+                    <div class="service-details">
+                        <h3>CVT &amp; Drivetrain Tuning</h3>
+                        <p>Complete transmission cleaning, belt inspection, roller weight tuning, and throttle body cleaning.</p>
+                    </div>
+                    <div class="service-price">
+                        <span class="cost-label">Service Fee</span>
+                        <span class="cost-amount">₱500.00</span>
+                    </div>
+                </div>
+
+                <div class="service-row">
+                    <div class="service-thumb" data-title="Computerized Scanner Diagnostic" data-src="Computerized Scanner Diagnostic.jpg">
+                        <img src="Computerized Scanner Diagnostic.jpg" alt="Computerized Scanner Diagnostic">
+                    </div>
+                    <div class="service-details">
+                        <h3>Computerized Scanner Diagnostic</h3>
+                        <p>ECU error code scanning, sensor health recalibration, and fuel delivery checkup.</p>
+                    </div>
+                    <div class="service-price">
+                        <span class="cost-label">Service Fee</span>
+                        <span class="cost-amount">₱350.00</span>
+                    </div>
+                </div>
+
+                <div class="service-row">
+                    <div class="service-thumb" data-title="Brake System Overhaul" data-src="Brake System overhaul.jpg">
+                        <img src="Brake System overhaul.jpg" alt="Brake System Overhaul">
+                    </div>
+                    <div class="service-details">
+                        <h3>Brake System Overhaul</h3>
+                        <p>Complete fluid flushing, caliper piston rebuild, pad installation, and rotor bleed.</p>
+                    </div>
+                    <div class="service-price">
+                        <span class="cost-label">Service Fee</span>
+                        <span class="cost-amount">₱600.00</span>
+                    </div>
+                </div>
+
+                <div class="service-row">
+                    <div class="service-thumb" data-title="Full Synthetic Oil Change &amp; Preventive Maintenance" data-src="change oil.jpg">
+                        <img src="change oil.jpg" alt="Full Synthetic Oil Change &amp; Preventive Maintenance">
+                    </div>
+                    <div class="service-details">
+                        <h3>Full Synthetic Oil Change &amp; Preventive Maintenance</h3>
+                        <p>Engine flushing, oil filter replacement, and multi-point safety inspection.</p>
+                    </div>
+                    <div class="service-price">
+                        <span class="cost-label">Service Fee</span>
+                        <span class="cost-amount">₱300.00</span>
+                    </div>
+                </div>
+
+                <div class="service-row">
+                    <div class="service-thumb" data-title="Suspension Fork Rebuilding &amp; Sealing" data-src="Suspension Rebuild.avif">
+                        <img src="Suspension Rebuild.avif" alt="Suspension Fork Rebuilding &amp; Sealing">
+                    </div>
+                    <div class="service-details">
+                        <h3>Suspension Fork Rebuilding &amp; Sealing</h3>
+                        <p>Fork oil replacement, inner rod polishing, and heavy-duty oil seal installation.</p>
+                    </div>
+                    <div class="service-price">
+                        <span class="cost-label">Service Fee</span>
+                        <span class="cost-amount">₱750.00</span>
+                    </div>
+                </div>
+
+                <div class="service-row">
+                    <div class="service-thumb" data-title="Fuel Injector Ultrasonic Cleaning" data-src="Fuel injector cleaning.jpg">
+                        <img src="Fuel injector cleaning.jpg" alt="Fuel Injector Ultrasonic Cleaning">
+                    </div>
+                    <div class="service-details">
+                        <h3>Fuel Injector Ultrasonic Cleaning</h3>
+                        <p>Bench testing, ultrasonic bath cleansing, and spray pattern recalibration.</p>
+                    </div>
+                    <div class="service-price">
+                        <span class="cost-label">Service Fee</span>
+                        <span class="cost-amount">₱400.00</span>
+                    </div>
+                </div>
+
+                <div class="service-row">
+                    <div class="service-thumb" data-title="Electrical System &amp; Alternator Diagnostics" data-src="Elictrical system diagnostic.avif">
+                        <img src="Elictrical system diagnostic.avif" alt="Electrical System &amp; Alternator Diagnostics">
+                    </div>
+                    <div class="service-details">
+                        <h3>Electrical System &amp; Alternator Diagnostics</h3>
+                        <p>Battery load testing, stator output check, and wiring harness short inspection.</p>
+                    </div>
+                    <div class="service-price">
+                        <span class="cost-label">Service Fee</span>
+                        <span class="cost-amount">₱350.00</span>
+                    </div>
+                </div>
+
+                <div class="service-row">
+                    <div class="service-thumb" data-title="Cooling System Flush &amp; Thermostat Check" data-src="cooling system flush.jpg">
+                        <img src="cooling system flush.jpg" alt="Cooling System Flush &amp; Thermostat Check">
+                    </div>
+                    <div class="service-details">
+                        <h3>Cooling System Flush &amp; Thermostat Check</h3>
+                        <p>Radiator internal descaling, coolant flush, and pressure leak verification.</p>
+                    </div>
+                    <div class="service-price">
+                        <span class="cost-label">Service Fee</span>
+                        <span class="cost-amount">₱450.00</span>
+                    </div>
+                </div>
+
+                <div class="service-row">
+                    <div class="service-thumb" data-title="Wheel Alignment &amp; Dynamic Balancing" data-src="wheel alignment.jpg">
+                        <img src="wheel alignment.jpg" alt="Wheel Alignment &amp; Dynamic Balancing">
+                    </div>
+                    <div class="service-details">
+                        <h3>Wheel Alignment &amp; Dynamic Balancing</h3>
+                        <p>Precision spoke tensioning or alloy wheel balancing for high-speed stability.</p>
+                    </div>
+                    <div class="service-price">
+                        <span class="cost-label">Service Fee</span>
+                        <span class="cost-amount">₱400.00</span>
+                    </div>
+                </div>
+
+                <div class="service-row">
+                    <div class="service-thumb" data-title="Valve Clearance Adjustment &amp; Tune-Up" data-src="valve clearance adjustment.jpg">
+                        <img src="valve clearance adjustment.jpg" alt="Valve Clearance Adjustment &amp; Tune-Up">
+                    </div>
+                    <div class="service-details">
+                        <h3>Valve Clearance Adjustment &amp; Tune-Up</h3>
+                        <p>Precision feeler gauge clearance measurement and rocker arm adjustment.</p>
+                    </div>
+                    <div class="service-price">
+                        <span class="cost-label">Service Fee</span>
+                        <span class="cost-amount">₱550.00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="img-modal" id="imgModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="img-modal-box">
+            <img id="modalImg" src="" alt="">
+            <div class="img-modal-footer">
+                <span id="modalTitle" class="img-modal-title"></span>
+                <button type="button" class="close-modal-btn" id="closeModalBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="app-footer">
+        <div class="container footer-inner">
+            <span><strong>Gearhead Auto Hub</strong> — Baguio City, CAR, Philippines</span>
+            <span>&copy; 2026 Gearhead Auto Hub. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <script>
+        const modal = document.getElementById('imgModal');
+        const modalImg = document.getElementById('modalImg');
+        const modalTitle = document.getElementById('modalTitle');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        document.querySelectorAll('.service-thumb').forEach(thumb => {
+            thumb.addEventListener('click', function() {
+                modalImg.src = this.getAttribute('data-src');
+                modalImg.alt = this.getAttribute('data-title');
+                modalTitle.textContent = this.getAttribute('data-title');
+                modal.classList.add('open');
+            });
+        });
+
+        function closeModal() {
+            modal.classList.remove('open');
+            modalImg.src = '';
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+        });
+    </script>
+</body>
+</html>
